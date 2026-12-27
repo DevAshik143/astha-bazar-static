@@ -1,0 +1,128 @@
+/* ==========================================================
+   Astha Bazar — static build additions
+   Call + WhatsApp ordering, static search, small fixes.
+   Uses the site's own design tokens (see build/app.css).
+   ========================================================== */
+
+:root { --ab-wa: #25D366; --ab-wa-hover: #1ebe5b; --ab-wa-ink: #128C3E; }
+
+/* ---------- Order buttons (product cards) ---------- */
+.ab-card-wrap { container-type: inline-size; }
+.ab-card-order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.ab-card-order .ab-btn { min-width: 0; overflow: hidden; }
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-btn, 6px);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .15s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ab-btn:active { transform: scale(.97); }
+.ab-btn:focus-visible { outline: 2px solid var(--color-gold, #ffd700); outline-offset: 2px; }
+.ab-btn-call { background: var(--color-navy, #001f66); }
+.ab-btn-call:hover { background: var(--color-brand, #003399); }
+.ab-btn-wa { background: var(--ab-wa); }
+.ab-btn-wa:hover { background: var(--ab-wa-hover); }
+
+/* Narrow product cards: call = icon button, WhatsApp keeps its label */
+@container (max-width: 239.98px) {
+  .ab-card-order { grid-template-columns: 40px 1fr; }
+  .ab-card-order .ab-btn-call span { display: none; }
+  .ab-card-order .ab-btn { min-height: 38px; padding: 0 8px; font-size: 13px; }
+}
+@supports not (container-type: inline-size) {
+  .ab-card-order { grid-template-columns: 40px 1fr; }
+  .ab-card-order .ab-btn-call span { display: none; }
+}
+
+/* ---------- Header / bottom bar / drawer ---------- */
+.ab-head-wa { color: var(--ab-wa); }
+@media (min-width: 1024px) { .ab-head-wa { display: none; } }
+.ab-head-wa:hover { color: var(--ab-wa-hover); }
+.ab-head-order {
+  color: var(--ab-wa-ink);
+  border: 1.5px solid var(--ab-wa);
+  transition: background-color .2s ease, color .2s ease;
+}
+.ab-head-order:hover { background: var(--ab-wa); color: #fff; }
+.ab-bubble-wa {
+  background: var(--ab-wa);
+  box-shadow: 0 8px 20px -6px var(--ab-wa);
+}
+.ab-c-wa { color: var(--ab-wa); }
+
+/* ---------- Product page ---------- */
+.ab-order-box { border-color: var(--color-brand, #003399); border-width: 1.5px; }
+[data-ab-sticky] { gap: 8px; }
+[data-ab-sticky][hidden] { display: none !important; }
+.ab-sticky-btn { min-height: 42px; padding: 0 14px; font-size: 14px; }
+
+/* ---------- Static search suggestions ---------- */
+.ab-sr-list { max-height: 360px; overflow-y: auto; }
+.ab-sr-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  color: var(--color-ink, #0f172a);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-line-soft, #eee);
+}
+.ab-sr-item:hover, .ab-sr-item.is-active { background: var(--color-surface, #f8fafc); }
+.ab-sr-item img { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; background: #fff; flex-shrink: 0; }
+.ab-sr-name { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.ab-sr-meta { font-size: 12.5px; color: var(--color-muted, #64748b); }
+.ab-sr-price { margin-left: auto; font-weight: 700; color: var(--color-brand, #003399); font-size: 14px; white-space: nowrap; }
+.ab-sr-all, .ab-sr-empty {
+  display: block;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.ab-sr-all { color: var(--color-brand, #003399); }
+.ab-sr-empty { color: var(--color-muted, #64748b); font-weight: 500; }
+
+.ab-empty {
+  grid-column: 1 / -1;
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--color-muted, #64748b);
+  background: #fff;
+  border: 1px dashed var(--color-line, #e2e8f0);
+  border-radius: var(--radius-panel, 12px);
+}
+.ab-empty strong { display: block; color: var(--color-ink, #0f172a); font-size: 17px; margin-bottom: 6px; }
+.ab-empty .ab-card-order { max-width: 320px; margin: 18px auto 0; grid-template-columns: 1fr 1fr; }
+.ab-empty .ab-card-order .ab-btn-call span { display: inline; }
+
+/* ---------- Form → WhatsApp notice ---------- */
+.ab-form-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-btn, 6px);
+  font-size: 14px;
+  line-height: 1.6;
+  background: #ecfdf3;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+.ab-form-note.is-error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+.label.mb-0 { margin-bottom: 0; }
+
+[data-ab-product] [data-qty] { min-height: 44px; }
